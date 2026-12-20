@@ -16,6 +16,7 @@ enum TransportMode {
   FLIGHT
   TRAIN
   BUS
+  CAB
 }
 
 enum JourneyType {
@@ -68,7 +69,7 @@ model Trip {
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
 
-  user User @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   selectedTransportOutId    String?          @unique
   selectedTransportOut      TransportOption? @relation("TripSelectedTransportOut", fields: [selectedTransportOutId], references: [id])
@@ -158,8 +159,8 @@ model TripActivity {
 
   createdAt DateTime @default(now())
 
-  trip     Trip     @relation(fields: [tripId], references: [id])
-  activity Activity @relation(fields: [activityId], references: [id])
+  trip     Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
 
   @@unique([tripId, activityId])
   @@index([tripId])
