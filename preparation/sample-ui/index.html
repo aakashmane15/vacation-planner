@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Planner - UI Skeleton</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- =====================================================
+       PAGE 1 - LANDING PAGE
+  ====================================================== -->
+
+    <section class="page">
+      <h1>Page #1 - Landing Page</h1>
+
+      <div class="screen">
+        <header class="header">Header</header>
+
+        <main class="landing-content">
+          <div class="input-row">
+            <div class="input-box">
+              <label>From</label>
+              <input type="text" placeholder="Departure city" />
+            </div>
+
+            <div class="input-box">
+              <label>To</label>
+              <input type="text" placeholder="Destination city" />
+            </div>
+          </div>
+
+          <div class="input-row">
+            <div class="input-box">
+              <label>Start Date</label>
+              <input type="date" />
+            </div>
+
+            <div class="input-box">
+              <label>End Date</label>
+              <input type="date" />
+            </div>
+          </div>
+
+          <div class="full-input">
+            <label>Number of travellers (Adults/Kids)</label>
+            <input type="text" placeholder="e.g. 2 Adults, 1 Kid" />
+          </div>
+
+          <div class="budget-section">
+            <label>Budget Slider</label>
+
+            <div class="budget-value">₹0 - ₹1,00,000+</div>
+
+            <input type="range" min="0" max="100000" value="50000" />
+          </div>
+
+          <div class="budget-options">
+            <h3>Things to include in the budget range</h3>
+
+            <div class="option-row">
+              <button>Stay</button>
+              <button>Restaurants</button>
+              <button>Local Transport</button>
+              <button>Activities</button>
+            </div>
+          </div>
+        </main>
+
+        <footer class="footer">Footer</footer>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       PAGE 2 - RESULTS PAGE
+  ====================================================== -->
+
+    <section class="page">
+      <h1>Page #2 - Results Page</h1>
+
+      <div class="screen">
+        <header class="header">Header</header>
+
+        <main class="results-content">
+          <div class="results-top">
+            <div class="trip-summary">
+              <strong>To (Destination) - Dates</strong>
+              <span>Number of travellers</span>
+              <span>Things included in the budget</span>
+            </div>
+
+            <div class="actions">
+              <button>Filters</button>
+              <button>Sort</button>
+            </div>
+          </div>
+
+          <div class="results-list">
+            <div class="result-card">
+              <div class="result-info">
+                <h3>Stay Option + Restaurants</h3>
+                <span>Total Pricing</span>
+              </div>
+
+              <div class="result-actions">
+                <button>Details</button>
+                <button>AR Preview</button>
+                <button>Select</button>
+              </div>
+            </div>
+
+            <div class="result-card">
+              <div class="result-info">
+                <h3>Stay Option + Restaurants</h3>
+                <span>Total Pricing</span>
+              </div>
+
+              <div class="result-actions">
+                <button>Details</button>
+                <button>AR Preview</button>
+                <button>Select</button>
+              </div>
+            </div>
+
+            <div class="result-card">
+              <div class="result-info">
+                <h3>Stay Option + Restaurants</h3>
+                <span>Total Pricing</span>
+              </div>
+
+              <div class="result-actions">
+                <button>Details</button>
+                <button>AR Preview</button>
+                <button>Select</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       PAGE 3 - SELECTED OPTION DETAILS
+  ====================================================== -->
+
+    <section class="page">
+      <h1>Page #3 - Selected Option Details</h1>
+
+      <div class="screen">
+        <header class="header">Header</header>
+
+        <main class="details-content">
+          <section class="details-card">
+            <h2>Stay Option + Restaurants</h2>
+
+            <h3>Budget Breakdown</h3>
+
+            <div class="breakdown">
+              <div class="price-row">
+                <span>Stay Option</span>
+                <span>Rs. xxxx</span>
+              </div>
+
+              <div class="price-row">
+                <span>Restaurant</span>
+                <span>Rs. xxxx</span>
+              </div>
+
+              <div class="restaurant-list">
+                <p>- Breakfast → XYZ Place</p>
+                <p>- Lunch → XYZ Place</p>
+                <p>- Snack → XYZ Place</p>
+                <p>- Dinner → XYZ Place</p>
+              </div>
+
+              <button class="ar-button">View Hotel AR Preview</button>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">Footer</footer>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       PAGE 4 - HOTEL AR PREVIEW
+  ====================================================== -->
+
+    <section class="page">
+      <h1>Page #4 - Hotel AR Preview</h1>
+
+      <div class="screen">
+        <header class="header">Header</header>
+
+        <main class="ar-content">
+          <section class="hotel-info">
+            <strong>Stay Option</strong>
+            <span>Address</span>
+            <span>Details/Contact</span>
+          </section>
+
+          <section class="ar-preview">
+            <h2>AR Preview</h2>
+
+            <div class="ar-box">AR Preview Area</div>
+
+            <div class="area-tabs">
+              <button>Area 1</button>
+              <button>Area 2</button>
+              <button>Area 3</button>
+              <button>Area 3...</button>
+              <button>Area N</button>
+            </div>
+          </section>
+
+          <button class="book-button">Book this hotel</button>
+        </main>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       PAGE 5 - ITINERARY / PAYMENT
+  ====================================================== -->
+
+    <section class="page">
+      <h1>Page #5 - Itinerary / Payment</h1>
+
+      <div class="screen">
+        <header class="header">Header</header>
+
+        <main class="itinerary-content">
+          <section class="itinerary-card">
+            <h2>AI Itinerary</h2>
+
+            <div class="days">
+              <div class="day">
+                <h3>Day 1:</h3>
+
+                <p>- Time → Todo</p>
+                <p>- Time → Todo</p>
+                <p>- Time → Todo</p>
+                <p>...</p>
+                <p>- Time → Todo</p>
+              </div>
+
+              <div class="day">
+                <h3>Day 2:</h3>
+
+                <p>- Time → Todo</p>
+                <p>- Time → Todo</p>
+                <p>- Time → Todo</p>
+                <p>...</p>
+                <p>- Time → Todo</p>
+              </div>
+
+              <div class="day">
+                <h3>Day N:</h3>
+
+                <p>- Time → Todo</p>
+                <p>- Time → Todo</p>
+                <p>- Time → Todo</p>
+                <p>...</p>
+                <p>- Time → Todo</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="payment">Payment (Only Hotel/Stay)</section>
+        </main>
+
+        <footer class="footer">Footer</footer>
+      </div>
+    </section>
+  </body>
+</html>

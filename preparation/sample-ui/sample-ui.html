@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoyageAI — Skeleton Screens</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8f9fa;color:#1a1a1a;min-height:100vh}
+.app{max-width:900px;margin:0 auto;padding:24px 16px}
+
+/* Header */
+.page-header{text-align:center;margin-bottom:28px}
+.page-header h1{font-size:22px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.page-header p{font-size:13px;color:#6b7280}
+.badge{display:inline-block;padding:3px 10px;background:#eff6ff;color:#1d4ed8;border-radius:999px;font-size:11px;font-weight:500;margin-bottom:10px}
+
+/* Screen nav */
+.screen-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:24px;background:white;padding:12px;border-radius:12px;border:1px solid #e5e7eb}
+.screen-btn{padding:6px 14px;border:1px solid #e5e7eb;border-radius:8px;font-size:12px;cursor:pointer;background:white;color:#6b7280;transition:all .15s;font-weight:500}
+.screen-btn:hover{background:#f3f4f6}
+.screen-btn.active{background:#1d4ed8;color:white;border-color:#1d4ed8}
+
+/* Screen container */
+.screen-wrap{background:white;border-radius:16px;border:1px solid #e5e7eb;overflow:hidden}
+.screen-label{background:#f8f9fa;border-bottom:1px solid #e5e7eb;padding:8px 16px;font-size:11px;color:#6b7280;font-weight:500;display:flex;align-items:center;gap:8px}
+.screen-label .dot{width:8px;height:8px;border-radius:50%;background:#1d4ed8}
+.screen{display:none;padding:20px}
+.screen.active{display:block}
+
+/* Wireframe atoms */
+.wf-bar{height:1px;background:#e5e7eb;margin:16px 0}
+.wf-img{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9ca3af;font-size:12px;gap:6px}
+.wf-img i{font-size:28px;color:#d1d5db}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid #e5e7eb;border-radius:999px;font-size:12px;color:#6b7280;cursor:pointer;transition:all .15s;background:white}
+.chip:hover{border-color:#93c5fd;color:#1d4ed8}
+.chip.on{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;font-weight:500}
+.card{background:white;border:1px solid #e5e7eb;border-radius:12px;padding:16px}
+.card.accent-border{border-color:#93c5fd;background:#fafeff}
+.tag-best{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;background:#ecfdf5;color:#065f46;border-radius:6px;font-size:11px;font-weight:500}
+.tag-warn{padding:3px 8px;background:#fefce8;color:#854d0e;border-radius:6px;font-size:11px;font-weight:500}
+.tag-info{padding:3px 8px;background:#eff6ff;color:#1e40af;border-radius:6px;font-size:11px;font-weight:500}
+.label-sm{font-size:10px;color:#9ca3af;font-weight:500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.sect-title{font-size:14px;font-weight:600;color:#111827;margin-bottom:12px}
+
+/* Nav bar */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 0 16px;border-bottom:1px solid #e5e7eb;margin-bottom:20px}
+.nav-logo{display:flex;align-items:center;gap:8px}
+.nav-logo-icon{width:30px;height:30px;background:#1d4ed8;border-radius:8px;display:flex;align-items:center;justify-content:center;color:white}
+.nav-links{display:flex;gap:20px;font-size:13px;color:#6b7280}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 16px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:500;border:1px solid #e5e7eb;background:white;color:#374151}
+.btn-primary{background:#1d4ed8;color:white;border-color:#1d4ed8}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-full{width:100%;justify-content:center;padding:11px}
+
+/* Toggle switch */
+.toggle{width:38px;height:22px;border-radius:11px;border:1px solid #e5e7eb;cursor:pointer;position:relative;flex-shrink:0;transition:background .15s}
+.toggle.on{background:#1d4ed8;border-color:#1d4ed8}
+.toggle-thumb{width:16px;height:16px;background:white;border-radius:50%;position:absolute;top:2px;left:2px;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.toggle.on .toggle-thumb{left:18px}
+
+/* Budget bar */
+.bbar{height:8px;background:#f3f4f6;border-radius:4px;overflow:hidden;margin:8px 0}
+.bbar-fill{height:100%;border-radius:4px}
+
+/* Timeline */
+.tl-item{display:flex;gap:12px;margin-bottom:12px}
+.tl-dot{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.tl-circle{width:30px;height:30px;border-radius:50%;background:#eff6ff;border:2px solid #93c5fd;display:flex;align-items:center;justify-content:center;font-size:13px;color:#1d4ed8}
+.tl-line{width:1px;flex:1;background:#e5e7eb;margin:4px 0}
+
+/* Grid helpers */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+/* Input style */
+.field{border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;font-size:13px;color:#374151;width:100%}
+.field:focus{outline:none;border-color:#93c5fd}
+input[type=range]{width:100%;accent-color:#1d4ed8}
+
+/* Stat box */
+.stat{text-align:center;padding:12px 8px;background:#f8f9fa;border-radius:10px}
+.stat-val{font-size:18px;font-weight:700;color:#1d4ed8}
+.stat-lbl{font-size:11px;color:#6b7280;margin-top:2px}
+
+/* Loyalty bar */
+.pts-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f3f4f6}
+.pts-icon{width:36px;height:36px;border-radius:8px;background:#f3f4f6;border:1px solid #e5e7eb;flex-shrink:0}
+
+/* AR room thumb */
+.room-thumb{width:72px;flex-shrink:0;cursor:pointer}
+.room-img{height:52px;border:1px solid #e5e7eb;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#f3f4f6;color:#9ca3af;font-size:18px;margin-bottom:3px}
+.room-img.selected{border-color:#1d4ed8;background:#eff6ff}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="page-header">
+  <div class="badge">Wednesday deliverable — VoyageAI skeleton screens</div>
+  <h1>VoyageAI — Vacation Planner</h1>
+  <p>7 skeleton screens · Click tabs to navigate between pages</p>
+</div>
+
+<div class="screen-nav">
+  <button class="screen-btn active" onclick="show('landing',this)">1. Landing</button>
+  <button class="screen-btn" onclick="show('search',this)">2. Plan trip</button>
+  <button class="screen-btn" onclick="show('results',this)">3. Metasearch</button>
+  <button class="screen-btn" onclick="show('budget',this)">4. Budget optimizer</button>
+  <button class="screen-btn" onclick="show('arvr',this)">5. AR/VR preview</button>
+  <button class="screen-btn" onclick="show('itinerary',this)">6. AI itinerary</button>
+  <button class="screen-btn" onclick="show('loyalty',this)">7. Loyalty wallet</button>
+</div>
+
+<div class="screen-wrap">
+
+<!-- ═══════════════════════════════════════════════════════════ 1 LANDING -->
+<div class="screen-label"><div class="dot"></div> Screen 1 — Landing page</div>
+<div class="screen active" id="screen-landing">
+  <div class="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><i class="ti ti-plane" style="font-size:16px"></i></div>
+      <span style="font-weight:700;font-size:15px">VoyageAI</span>
+    </div>
+    <div class="nav-links"><span>Features</span><span>Pricing</span><span>About</span></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-sm">Sign in</button>
+      <button class="btn btn-sm btn-primary">Get started</button>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:24px 0 28px">
+    <div class="tag-info" style="margin-bottom:14px;display:inline-block">
+      <i class="ti ti-sparkles"></i> AR/VR hotel preview — now available
+    </div>
+    <h1 style="font-size:28px;font-weight:700;line-height:1.25;margin-bottom:12px;color:#111827">
+      Plan your perfect trip.<br>Within your budget. With your points.
+    </h1>
+    <p style="color:#6b7280;font-size:14px;max-width:480px;margin:0 auto 28px">
+      Metasearch + AI planning + loyalty optimization + AR/VR preview — unified in one platform. No more tab-switching.
+    </p>
+
+    <!-- Hero search bar -->
+    <div style="background:white;border:1.5px solid #e5e7eb;border-radius:14px;padding:14px 18px;max-width:640px;margin:0 auto 10px;display:flex;gap:0;align-items:stretch">
+      <div style="flex:1.4;border-right:1px solid #e5e7eb;padding-right:16px">
+        <div class="label-sm">Destination</div>
+        <div style="font-size:14px;color:#374151">Goa, India</div>
+      </div>
+      <div style="padding:0 16px;border-right:1px solid #e5e7eb">
+        <div class="label-sm">Dates</div>
+        <div style="font-size:14px;color:#374151">Oct 10 – 17</div>
+      </div>
+      <div style="padding:0 16px;border-right:1px solid #e5e7eb">
+        <div class="label-sm">Budget</div>
+        <div style="font-size:14px;color:#374151">₹50,000</div>
+      </div>
+      <div style="padding-left:16px;display:flex;align-items:center">
+        <button class="btn btn-primary" style="padding:8px 20px;font-size:13px">
+          <i class="ti ti-search"></i> Search
+        </button>
+      </div>
+    </div>
+    <p style="font-size:11px;color:#9ca3af">Uses your Air India, IndiGo, and Marriott points automatically</p>
+  </div>
+
+  <!-- Feature grid -->
+  <div class="g4" style="margin-top:8px">
+    <div class="card" style="text-align:center;padding:20px 14px">
+      <i class="ti ti-search" style="font-size:24px;color:#1d4ed8;display:block;margin-bottom:10px"></i>
+      <div style="font-weight:600;font-size:13px;margin-bottom:6px">Metasearch</div>
+      <div style="font-size:12px;color:#6b7280">Compare 50+ providers for flights, hotels & activities</div>
+    </div>
+    <div class="card" style="text-align:center;padding:20px 14px">
+      <i class="ti ti-diamond" style="font-size:24px;color:#7c3aed;display:block;margin-bottom:10px"></i>
+      <div style="font-weight:600;font-size:13px;margin-bottom:6px">Loyalty points</div>
+      <div style="font-size:12px;color:#6b7280">AI-optimized redemption across all your programs</div>
+    </div>
+    <div class="card" style="text-align:center;padding:20px 14px">
+      <i class="ti ti-brain" style="font-size:24px;color:#059669;display:block;margin-bottom:10px"></i>
+      <div style="font-weight:600;font-size:13px;margin-bottom:6px">AI planning</div>
+      <div style="font-size:12px;color:#6b7280">Personalized day-by-day itinerary, budget-aware</div>
+    </div>
+    <div class="card" style="text-align:center;padding:20px 14px;border-color:#93c5fd">
+      <i class="ti ti-box" style="font-size:24px;color:#0891b2;display:block;margin-bottom:10px"></i>
+      <div style="font-weight:600;font-size:13px;margin-bottom:6px">AR/VR preview</div>
+      <div style="font-size:12px;color:#6b7280">Walk through your hotel virtually before booking</div>
+    </div>
+  </div>
+
+  <!-- How it works strip -->
+  <div style="margin-top:24px;background:#f8f9fa;border-radius:12px;padding:16px;display:flex;align-items:center;gap:0;text-align:center">
+    <div style="flex:1;font-size:12px">
+      <div style="font-weight:600;color:#374151;margin-bottom:4px">1. Set your budget</div>
+      <div style="color:#6b7280">Tell us your total</div>
+    </div>
+    <i class="ti ti-arrow-right" style="color:#d1d5db;font-size:18px;flex-shrink:0"></i>
+    <div style="flex:1;font-size:12px">
+      <div style="font-weight:600;color:#374151;margin-bottom:4px">2. Pick what's included</div>
+      <div style="color:#6b7280">Stay, flights, food, activities</div>
+    </div>
+    <i class="ti ti-arrow-right" style="color:#d1d5db;font-size:18px;flex-shrink:0"></i>
+    <div style="flex:1;font-size:12px">
+      <div style="font-weight:600;color:#374151;margin-bottom:4px">3. Compare & optimize</div>
+      <div style="color:#6b7280">Points + cash hybrid pricing</div>
+    </div>
+    <i class="ti ti-arrow-right" style="color:#d1d5db;font-size:18px;flex-shrink:0"></i>
+    <div style="flex:1;font-size:12px">
+      <div style="font-weight:600;color:#374151;margin-bottom:4px">4. Preview & book</div>
+      <div style="color:#6b7280">AR hotel tour before confirming</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 2 SEARCH -->
+<div class="screen-label"><div class="dot"></div> Screen 2 — Plan a trip (budget-first search)</div>
+<div class="screen" id="screen-search">
+  <div class="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><i class="ti ti-plane" style="font-size:16px"></i></div>
+      <span style="font-weight:700;font-size:15px">VoyageAI</span>
+    </div>
+    <div style="font-size:13px;color:#6b7280">Plan a new trip</div>
+    <div style="font-size:12px;color:#6b7280"><i class="ti ti-user" style="font-size:14px"></i> Aakash M.</div>
+  </div>
+
+  <div class="sect-title">Where do you want to go?</div>
+
+  <div class="g2" style="margin-bottom:12px">
+    <div>
+      <div class="label-sm">Destination</div>
+      <div class="field" style="display:flex;align-items:center;gap:8px"><i class="ti ti-map-pin" style="color:#9ca3af"></i> Goa, India</div>
+    </div>
+    <div>
+      <div class="label-sm">Dates</div>
+      <div class="field" style="display:flex;align-items:center;gap:8px"><i class="ti ti-calendar" style="color:#9ca3af"></i> Oct 10 – Oct 17, 2026</div>
+    </div>
+  </div>
+
+  <!-- Budget slider -->
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div>
+        <div class="label-sm">Total budget</div>
+        <div style="font-size:13px;color:#374151">This is your total spend limit — we'll fit everything inside it</div>
+      </div>
+      <div style="font-size:22px;font-weight:700;color:#1d4ed8" id="budget-display">₹50,000</div>
+    </div>
+    <input type="range" min="10000" max="300000" step="5000" value="50000"
+      oninput="document.getElementById('budget-display').textContent='₹'+parseInt(this.value).toLocaleString('en-IN')">
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#9ca3af;margin-top:4px">
+      <span>₹10,000</span><span>₹3,00,000</span>
+    </div>
+  </div>
+
+  <!-- What's included -->
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="sect-title" style="margin:0">What to include in this budget?</div>
+      <span class="tag-info" style="font-size:11px">AI will allocate optimally</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px" id="chip-group">
+      <div class="chip on" onclick="toggleChip(this)"><i class="ti ti-plane"></i> Flights</div>
+      <div class="chip on" onclick="toggleChip(this)"><i class="ti ti-building"></i> Stay</div>
+      <div class="chip" onclick="toggleChip(this)"><i class="ti ti-fork"></i> Restaurants</div>
+      <div class="chip" onclick="toggleChip(this)"><i class="ti ti-ticket"></i> Activities</div>
+      <div class="chip" onclick="toggleChip(this)"><i class="ti ti-car"></i> Local transport</div>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:#9ca3af">
+      <i class="ti ti-info-circle"></i> More inclusions = AI finds better value combos within your budget
+    </div>
+  </div>
+
+  <div class="g2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="label-sm">Travelers</div>
+      <div style="display:flex;align-items:center;gap:16px;margin-top:8px">
+        <button class="btn btn-sm" onclick="adj(-1)">−</button>
+        <span style="font-size:18px;font-weight:700;color:#374151" id="traveler-count">2</span>
+        <button class="btn btn-sm" onclick="adj(1)">+</button>
+        <span style="font-size:12px;color:#9ca3af">adults</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label-sm">Trip type</div>
+      <select class="field" style="margin-top:8px;border:none;padding:0;font-size:13px;color:#374151">
+        <option>Leisure / vacation</option>
+        <option>Adventure</option>
+        <option>Business</option>
+        <option>Romantic</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn btn-primary btn-full" style="font-size:14px;padding:13px">
+    <i class="ti ti-search"></i> Find best trips
+  </button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 3 RESULTS -->
+<div class="screen-label"><div class="dot"></div> Screen 3 — Metasearch results (all providers compared)</div>
+<div class="screen" id="screen-results">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px">
+    <div>
+      <div style="font-size:17px;font-weight:700">Goa, Oct 10–17</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:2px">2 adults · ₹50,000 total · Stay + Flights</div>
+      <div style="margin-top:8px;display:flex;gap:6px">
+        <span class="chip on" style="font-size:11px">Bundles</span>
+        <span class="chip" style="font-size:11px">Flights only</span>
+        <span class="chip" style="font-size:11px">Hotels only</span>
+        <span class="chip" style="font-size:11px">Activities</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn btn-sm"><i class="ti ti-adjustments"></i> Filters</button>
+      <button class="btn btn-sm"><i class="ti ti-arrows-sort"></i> Sort</button>
+    </div>
+  </div>
+
+  <!-- AI summary -->
+  <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start">
+    <i class="ti ti-brain" style="color:#1d4ed8;font-size:18px;flex-shrink:0;margin-top:1px"></i>
+    <div style="font-size:12px;color:#1e40af">
+      <strong>AI found 12 combinations within your ₹50,000 budget.</strong> Using your 12,400 IndiGo BluChip points on the top result saves ₹5,800 in effective cost. Showing best-value options first.
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <!-- Result 1 - Best -->
+    <div class="card accent-border">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div>
+          <div class="tag-best" style="margin-bottom:8px"><i class="ti ti-star-filled" style="font-size:10px"></i> Best value within budget</div>
+          <div style="font-weight:600;font-size:14px">IndiGo 6E-441 + The Park Goa</div>
+          <div style="font-size:12px;color:#6b7280;margin-top:2px">via MakeMyTrip · 7 nights · Deluxe room</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:20px;font-weight:700;color:#111827">₹38,200</div>
+          <div style="font-size:11px;color:#059669">using 12,400 pts (save ₹5,800)</div>
+          <div style="font-size:11px;color:#9ca3af;text-decoration:line-through">₹44,000 cash</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:12px">
+        <span class="tag-info" style="font-size:10px"><i class="ti ti-plane-departure"></i> BOM→GOI 1h15m direct</span>
+        <span class="tag-info" style="font-size:10px"><i class="ti ti-building"></i> 3.5★ · 4.2 rating</span>
+        <span class="tag-best" style="font-size:10px"><i class="ti ti-box"></i> AR preview available</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" style="flex:1;justify-content:center;font-size:12px">View details</button>
+        <button class="btn" style="flex:1;justify-content:center;font-size:12px"><i class="ti ti-box"></i> AR preview</button>
+        <button class="btn btn-primary" style="flex:1;justify-content:center;font-size:12px">Select this</button>
+      </div>
+    </div>
+
+    <!-- Result 2 -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div>
+          <div style="font-weight:600;font-size:14px">Air India AI-837 + Alila Diwa Goa</div>
+          <div style="font-size:12px;color:#6b7280;margin-top:2px">via Booking.com · 7 nights · Superior room</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:20px;font-weight:700;color:#111827">₹44,500</div>
+          <div style="font-size:11px;color:#6b7280">cash · or 18,200 pts</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" style="flex:1;justify-content:center;font-size:12px">View details</button>
+        <button class="btn btn-primary" style="flex:1;justify-content:center;font-size:12px">Select this</button>
+      </div>
+    </div>
+
+    <!-- Result 3 -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div>
+          <div style="font-weight:600;font-size:14px">SpiceJet SG-2971 + Cidade de Goa</div>
+          <div style="font-size:12px;color:#6b7280;margin-top:2px">via Yatra · 7 nights · Classic room</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:20px;font-weight:700;color:#111827">₹41,000</div>
+          <div style="font-size:11px;color:#6b7280">cash · or 15,100 pts</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" style="flex:1;justify-content:center;font-size:12px">View details</button>
+        <button class="btn btn-primary" style="flex:1;justify-content:center;font-size:12px">Select this</button>
+      </div>
+    </div>
+
+    <button style="width:100%;padding:10px;border:1px dashed #d1d5db;border-radius:10px;color:#6b7280;font-size:13px;background:none;cursor:pointer">
+      <i class="ti ti-refresh"></i> Load 9 more results
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 4 BUDGET -->
+<div class="screen-label"><div class="dot"></div> Screen 4 — Budget optimizer (the core X-factor UI)</div>
+<div class="screen" id="screen-budget">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+    <div>
+      <div style="font-size:17px;font-weight:700">Budget optimizer</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:2px">The Park Goa · 7 nights · 2 adults · ₹50,000 total</div>
+    </div>
+  </div>
+
+  <!-- Budget progress -->
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+      <span style="font-size:13px;color:#6b7280">Budget used</span>
+      <span style="font-size:14px;font-weight:700;color:#111827" id="used-display">₹44,200 <span style="font-size:11px;font-weight:400;color:#6b7280">of ₹50,000</span></span>
+    </div>
+    <div class="bbar">
+      <div class="bbar-fill" style="width:88%;background:#1d4ed8"></div>
+    </div>
+    <!-- Color legend -->
+    <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:#6b7280">
+        <div style="width:10px;height:10px;border-radius:2px;background:#1d4ed8"></div>Flights (38%)
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:#6b7280">
+        <div style="width:10px;height:10px;border-radius:2px;background:#0891b2"></div>Stay (32%)
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:#6b7280">
+        <div style="width:10px;height:10px;border-radius:2px;background:#d97706"></div>Food (15%)
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:#6b7280">
+        <div style="width:10px;height:10px;border-radius:2px;background:#7c3aed"></div>Activities (15%)
+      </div>
+    </div>
+  </div>
+
+  <!-- Toggle inclusions -->
+  <div class="card" style="margin-bottom:12px">
+    <div class="sect-title">Adjust inclusions</div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-size:13px;font-weight:500">Flights</div>
+          <div style="font-size:11px;color:#9ca3af">₹19,000 · IndiGo 6E-441 (BOM-GOI, direct)</div>
+        </div>
+        <div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-thumb"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-size:13px;font-weight:500">Stay</div>
+          <div style="font-size:11px;color:#9ca3af">₹16,000 · The Park Goa, 7 nights, Deluxe</div>
+        </div>
+        <div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-thumb"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-size:13px;font-weight:500">Restaurants</div>
+          <div style="font-size:11px;color:#9ca3af">₹7,500 est. · 2 meals/day, AI-selected local spots</div>
+        </div>
+        <div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-thumb"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-size:13px;font-weight:500">Activities</div>
+          <div style="font-size:11px;color:#9ca3af">₹7,200 · 3 curated experiences (watersports, heritage)</div>
+        </div>
+        <div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-thumb"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-size:13px;font-weight:500">Local transport</div>
+          <div style="font-size:11px;color:#9ca3af">₹2,500 · Airport transfer + 2 day trips</div>
+        </div>
+        <div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-thumb"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Options -->
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card accent-border">
+      <div class="tag-best" style="margin-bottom:10px">Best value</div>
+      <div style="font-size:20px;font-weight:700;margin-bottom:4px">₹38,200</div>
+      <div style="font-size:11px;color:#6b7280;margin-bottom:12px">Uses 12,400 IndiGo points · Saves ₹5,800</div>
+      <button class="btn btn-primary btn-full" style="font-size:12px">Select</button>
+    </div>
+    <div class="card">
+      <div class="tag-warn" style="margin-bottom:10px">Comfort upgrade</div>
+      <div style="font-size:20px;font-weight:700;margin-bottom:4px">₹49,800</div>
+      <div style="font-size:11px;color:#6b7280;margin-bottom:12px">5-star hotel · Business class seats</div>
+      <button class="btn btn-full" style="font-size:12px">Select</button>
+    </div>
+  </div>
+
+  <button class="btn btn-full" style="font-size:13px"><i class="ti ti-arrow-right"></i> Continue to AR preview</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 5 AR/VR -->
+<div class="screen-label"><div class="dot"></div> Screen 5 — AR/VR hotel preview (Three.js / WebXR)</div>
+<div class="screen" id="screen-arvr">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+    <div>
+      <div style="font-size:17px;font-weight:700">Virtual preview</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:2px">The Park Goa · Calangute Beach Road · 3.5★</div>
+    </div>
+    <div class="tag-best"><i class="ti ti-box"></i> AR/VR ready</div>
+  </div>
+
+  <!-- View mode tabs -->
+  <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+    <span class="chip" style="font-size:12px"><i class="ti ti-photo"></i> Photos</span>
+    <span class="chip on" style="font-size:12px"><i class="ti ti-360"></i> 360° view</span>
+    <span class="chip" style="font-size:12px"><i class="ti ti-player-play"></i> Virtual tour</span>
+    <span class="chip" style="font-size:12px"><i class="ti ti-device-mobile"></i> AR preview</span>
+  </div>
+
+  <!-- 3D viewport -->
+  <div class="wf-img" style="height:220px;margin-bottom:12px;border-radius:12px;border-color:#93c5fd">
+    <i class="ti ti-360" style="font-size:42px;color:#93c5fd"></i>
+    <div style="font-size:13px;font-weight:500;color:#374151">360° panoramic view</div>
+    <div style="font-size:11px;color:#9ca3af">Three.js canvas — drag to look around</div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn btn-sm"><i class="ti ti-arrow-left"></i> Prev</button>
+      <button class="btn btn-primary btn-sm"><i class="ti ti-player-play"></i> Start tour</button>
+      <button class="btn btn-sm">Next <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Room selector -->
+  <div style="display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px">
+    <div class="room-thumb">
+      <div class="room-img selected"><i class="ti ti-door"></i></div>
+      <div style="font-size:10px;text-align:center;color:#1d4ed8;font-weight:500">Lobby</div>
+    </div>
+    <div class="room-thumb">
+      <div class="room-img"><i class="ti ti-bed"></i></div>
+      <div style="font-size:10px;text-align:center;color:#6b7280">Deluxe room</div>
+    </div>
+    <div class="room-thumb">
+      <div class="room-img"><i class="ti ti-droplet"></i></div>
+      <div style="font-size:10px;text-align:center;color:#6b7280">Pool area</div>
+    </div>
+    <div class="room-thumb">
+      <div class="room-img"><i class="ti ti-beach"></i></div>
+      <div style="font-size:10px;text-align:center;color:#6b7280">Beach view</div>
+    </div>
+    <div class="room-thumb">
+      <div class="room-img"><i class="ti ti-fork"></i></div>
+      <div style="font-size:10px;text-align:center;color:#6b7280">Restaurant</div>
+    </div>
+  </div>
+
+  <!-- AI insight from tour behaviour -->
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:14px;margin-bottom:12px">
+    <div style="font-size:12px;font-weight:600;color:#065f46;margin-bottom:6px">
+      <i class="ti ti-brain"></i> AI insight from your virtual tour
+    </div>
+    <div style="font-size:12px;color:#374151;line-height:1.5">
+      You spent 1m 42s exploring the pool area and beach view — 3× longer than the room. Based on this, a <strong>Sea View Deluxe</strong> room (+₹2,200) is likely worth it for you. 94% of similar travelers rated it 4.8★.
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn btn-sm" style="font-size:11px">Keep current room</button>
+      <button class="btn btn-primary btn-sm" style="font-size:11px">Upgrade to Sea View (+₹2,200)</button>
+    </div>
+  </div>
+
+  <button class="btn btn-primary btn-full" style="font-size:13px"><i class="ti ti-sparkles"></i> Generate AI itinerary</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 6 ITINERARY -->
+<div class="screen-label"><div class="dot"></div> Screen 6 — AI-generated itinerary (Gemini-powered)</div>
+<div class="screen" id="screen-itinerary">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+    <div>
+      <div style="font-size:17px;font-weight:700">Your Goa itinerary</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:2px">Oct 10–17 · AI-generated · 2 adults</div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn btn-sm"><i class="ti ti-refresh"></i> Regenerate</button>
+      <button class="btn btn-sm"><i class="ti ti-download"></i> Export</button>
+    </div>
+  </div>
+
+  <!-- Budget tracker -->
+  <div class="g3" style="margin-bottom:14px">
+    <div class="stat"><div class="stat-val">₹50K</div><div class="stat-lbl">Total budget</div></div>
+    <div class="stat"><div class="stat-val" style="color:#d97706">₹44.2K</div><div class="stat-lbl">Allocated</div></div>
+    <div class="stat"><div class="stat-val" style="color:#059669">₹5.8K</div><div class="stat-lbl">Remaining</div></div>
+  </div>
+
+  <!-- Day selector -->
+  <div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px">
+    <div style="flex-shrink:0;text-align:center;padding:8px 14px;background:#1d4ed8;color:white;border-radius:10px;cursor:pointer">
+      <div style="font-size:10px;opacity:.7">Day 1</div>
+      <div style="font-size:12px;font-weight:600">Oct 10</div>
+    </div>
+    <div style="flex-shrink:0;text-align:center;padding:8px 14px;border:1px solid #e5e7eb;border-radius:10px;cursor:pointer;color:#6b7280">
+      <div style="font-size:10px">Day 2</div>
+      <div style="font-size:12px;font-weight:600">Oct 11</div>
+    </div>
+    <div style="flex-shrink:0;text-align:center;padding:8px 14px;border:1px solid #e5e7eb;border-radius:10px;cursor:pointer;color:#6b7280">
+      <div style="font-size:10px">Day 3</div>
+      <div style="font-size:12px;font-weight:600">Oct 12</div>
+    </div>
+    <div style="flex-shrink:0;text-align:center;padding:8px 14px;border:1px solid #e5e7eb;border-radius:10px;cursor:pointer;color:#6b7280">
+      <div style="font-size:10px">Day 4</div>
+      <div style="font-size:12px;font-weight:600">Oct 13</div>
+    </div>
+    <div style="flex-shrink:0;text-align:center;padding:8px 14px;border:1px solid #e5e7eb;border-radius:10px;cursor:pointer;color:#6b7280">
+      <div style="font-size:10px">Day 5</div>
+      <div style="font-size:12px;font-weight:600">Oct 14</div>
+    </div>
+  </div>
+
+  <!-- Day 1 timeline -->
+  <div style="font-size:13px;font-weight:600;color:#9ca3af;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px;font-size:11px">Day 1 — Arrival & settle in</div>
+
+  <div class="tl-item">
+    <div class="tl-dot">
+      <div class="tl-circle"><i class="ti ti-plane-arrival" style="font-size:13px"></i></div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="card" style="flex:1;margin-bottom:0">
+      <div style="font-size:10px;color:#9ca3af;margin-bottom:4px">Morning · 10:30 AM</div>
+      <div style="font-size:13px;font-weight:600">Arrive at Dabolim Airport</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:3px">IndiGo 6E-441 lands. Pre-booked taxi to The Park Goa (~25 min, ₹650 included in budget)</div>
+      <div style="margin-top:6px"><span class="tag-info" style="font-size:10px">₹650 · included</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot">
+      <div class="tl-circle"><i class="ti ti-sun" style="font-size:13px"></i></div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="card" style="flex:1;margin-bottom:0">
+      <div style="font-size:10px;color:#9ca3af;margin-bottom:4px">Afternoon · 1:00 PM</div>
+      <div style="font-size:13px;font-weight:600">Check in + Calangute Beach</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:3px">Check in to The Park Goa. Light lunch at Infantaria Pastry Shop. Beach walk & settle in.</div>
+      <div style="margin-top:6px"><span class="tag-info" style="font-size:10px">₹800 est. · lunch</span></div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot">
+      <div class="tl-circle"><i class="ti ti-moon" style="font-size:13px"></i></div>
+    </div>
+    <div class="card" style="flex:1;margin-bottom:0">
+      <div style="font-size:10px;color:#9ca3af;margin-bottom:4px">Evening · 7:00 PM</div>
+      <div style="font-size:13px;font-weight:600">Dinner at Thalassa Greek Restaurant</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:3px">Sunset views, authentic Greek mezze. Book table in advance. Walking distance from hotel.</div>
+      <div style="margin-top:6px"><span class="tag-info" style="font-size:10px">₹2,400 est. · dinner for 2</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 7 LOYALTY -->
+<div class="screen-label"><div class="dot"></div> Screen 7 — Loyalty wallet (points optimization)</div>
+<div class="screen" id="screen-loyalty">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+    <div>
+      <div style="font-size:17px;font-weight:700">Your loyalty wallet</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:2px">Total redeemable value: <strong style="color:#1d4ed8">₹18,570</strong> across 4 programs</div>
+    </div>
+    <button class="btn btn-sm"><i class="ti ti-refresh"></i> Sync all</button>
+  </div>
+
+  <!-- Programs -->
+  <div class="card" style="margin-bottom:12px">
+    <div class="sect-title">Connected programs</div>
+    <div>
+      <div class="pts-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex:1">
+          <div class="pts-icon" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#1d4ed8">AI</div>
+          <div>
+            <div style="font-size:13px;font-weight:500">Air India Flying Returns</div>
+            <div style="font-size:11px;color:#9ca3af">23,500 pts · expires Dec 2027</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;font-weight:600;color:#059669">₹7,050</div>
+          <div style="font-size:10px;color:#9ca3af">0.30₹/pt</div>
+        </div>
+      </div>
+      <div class="pts-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex:1">
+          <div class="pts-icon" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#6d28d9">IB</div>
+          <div>
+            <div style="font-size:13px;font-weight:500">IndiGo BluChip</div>
+            <div style="font-size:11px;color:#9ca3af">18,200 pts · expires Mar 2027</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;font-weight:600;color:#059669">₹5,460</div>
+          <div style="font-size:10px;color:#9ca3af">0.30₹/pt</div>
+        </div>
+      </div>
+      <div class="pts-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex:1">
+          <div class="pts-icon" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#d97706">MB</div>
+          <div>
+            <div style="font-size:13px;font-weight:500">Marriott Bonvoy</div>
+            <div style="font-size:11px;color:#9ca3af">12,400 pts · Gold status</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;font-weight:600;color:#059669">₹3,720</div>
+          <div style="font-size:10px;color:#9ca3af">0.30₹/pt</div>
+        </div>
+      </div>
+      <div class="pts-bar" style="border-bottom:none">
+        <div style="display:flex;align-items:center;gap:10px;flex:1">
+          <div class="pts-icon" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#059669">TI</div>
+          <div>
+            <div style="font-size:13px;font-weight:500">Taj InnerCircle</div>
+            <div style="font-size:11px;color:#9ca3af">7,800 pts · Blue tier</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;font-weight:600;color:#059669">₹2,340</div>
+          <div style="font-size:10px;color:#9ca3af">0.30₹/pt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI recommendation -->
+  <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:16px;margin-bottom:12px">
+    <div style="font-size:12px;font-weight:600;color:#065f46;margin-bottom:8px">
+      <i class="ti ti-brain"></i> AI recommendation for your Goa trip
+    </div>
+    <div style="font-size:13px;color:#374151;line-height:1.6">
+      Redeem <strong>12,400 IndiGo BluChip points</strong> for the flight upgrade from Economy to Economy Plus. This gives you <strong>0.47₹/point</strong> — 57% better than the 0.30₹ baseline. Pay <strong>₹38,400 in cash</strong> for the rest.
+    </div>
+    <div style="margin-top:12px;display:flex;align-items:center;gap:10px">
+      <div>
+        <div style="font-size:11px;color:#9ca3af">Without points</div>
+        <div style="font-size:16px;font-weight:700;text-decoration:line-through;color:#9ca3af">₹44,200</div>
+      </div>
+      <i class="ti ti-arrow-right" style="color:#059669;font-size:20px"></i>
+      <div>
+        <div style="font-size:11px;color:#059669">With AI optimization</div>
+        <div style="font-size:20px;font-weight:700;color:#059669">₹38,400</div>
+      </div>
+      <div style="margin-left:auto;background:#d1fae5;color:#065f46;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600">
+        Save ₹5,800
+      </div>
+    </div>
+  </div>
+
+  <button style="width:100%;padding:11px;border:1.5px dashed #d1d5db;border-radius:10px;color:#6b7280;font-size:13px;background:none;cursor:pointer">
+    <i class="ti ti-plus"></i> Connect another loyalty program
+  </button>
+</div>
+
+</div><!-- end screen-wrap -->
+
+<script>
+function show(name, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.screen-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleChip(el) { el.classList.toggle('on'); }
+var tc = 2;
+function adj(d) {
+  tc = Math.max(1, tc + d);
+  document.getElementById('traveler-count').textContent = tc;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+
+  trips Trip[]
+}
+
+model Trip {
+  id             String   @id @default(cuid())
+  userId         String
+  origin         String
+  destination    String
+  startDate      DateTime
+  endDate        DateTime
+  travellerCount Int
+  budgetTotal    Decimal
+  createdAt      DateTime @default(now())
+
+  user                User                 @relation(fields: [userId], references: [id])
+  transportOptions    TransportOption[]
+  accomodationOptions AccomodationOption[]
+  tripActivities      TripActivity[]
+}
+
+model TransportOption {
+  id     String @id @default(cuid())
+  tripId String
+  // Mode of transportation
+
+  departure     String
+  arrival       String
+  departureTime DateTime?
+  arrivalTime   DateTime?
+  price         Decimal
+  trip          Trip      @relation(fields: [tripId], references: [id])
+  provider      String?
+}
+
+model AccomodationOption {
+  id            String   @id @default(cuid())
+  tripId        String
+  hotelName     String
+  location      String
+  checkIn       DateTime
+  checkOut      DateTime
+  pricePerNight Decimal
+  totalPrice    Decimal
+
+  trip Trip @relation(fields: [tripId], references: [id])
+}
+
+model Activity {
+  id          String  @id @default(cuid())
+  name        String
+  description String?
+  // Category
+
+  location String
+  price    Decimal
+
+  trips TripActivity[]
+}
+
+model TripActivity {
+  id           String   @id @default(cuid())
+  tripId       String
+  activityId   String
+  participants Int
+  mandatory    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  trip     Trip     @relation(fields: [tripId], references: [id])
+  activity Activity @relation(fields: [activityId], references: [id])
+
+  @@unique([tripId, activityId])
+}

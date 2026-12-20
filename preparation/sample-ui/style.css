@@ -1,0 +1,509 @@
+/* =====================================================
+   BASIC RESET
+===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+  padding: 40px;
+}
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto 100px;
+}
+
+.page h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* =====================================================
+   SCREEN
+===================================================== */
+
+.screen {
+  background: white;
+  border: 2px solid #222;
+  border-radius: 20px;
+  padding: 16px;
+  min-height: 600px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* =====================================================
+   HEADER / FOOTER
+===================================================== */
+
+.header {
+  height: 70px;
+
+  border: 1px solid #333;
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 600;
+
+  margin-bottom: 30px;
+}
+
+.footer {
+  height: 70px;
+
+  border: 1px solid #333;
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: auto;
+}
+
+/* =====================================================
+   GENERAL INPUTS
+===================================================== */
+
+input {
+  width: 100%;
+  height: 40px;
+
+  border: 1px solid #aaa;
+  border-radius: 8px;
+
+  padding: 0 12px;
+
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+button {
+  background: white;
+
+  border: 1px solid #333;
+  border-radius: 8px;
+
+  padding: 10px 20px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+}
+
+button:hover {
+  background: #f0f0f0;
+}
+
+/* =====================================================
+   PAGE 1
+===================================================== */
+
+.landing-content {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+
+  margin-bottom: 25px;
+}
+
+.input-box {
+  width: 100%;
+}
+
+.full-input {
+  margin-bottom: 25px;
+}
+
+/* Budget */
+
+.budget-section {
+  border: 1px solid #aaa;
+  border-radius: 12px;
+
+  padding: 20px;
+
+  margin-bottom: 25px;
+}
+
+.budget-value {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.budget-section input[type="range"] {
+  width: 100%;
+}
+
+/* Budget options */
+
+.budget-options {
+  border: 1px solid #aaa;
+  border-radius: 14px;
+
+  padding: 20px;
+}
+
+.budget-options h3 {
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.option-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.option-row button {
+  flex: 1;
+}
+
+/* =====================================================
+   PAGE 2
+===================================================== */
+
+.results-content {
+  width: 100%;
+}
+
+.results-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: 25px;
+}
+
+.trip-summary {
+  border: 1px solid #333;
+  border-radius: 14px;
+
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  width: 50%;
+}
+
+.trip-summary strong {
+  margin-bottom: 5px;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+}
+
+/* Result cards */
+
+.results-list {
+  border: 1px solid #333;
+  border-radius: 16px;
+
+  padding: 10px;
+}
+
+.result-card {
+  border: 1px solid #aaa;
+  border-radius: 14px;
+
+  padding: 20px;
+
+  margin-bottom: 10px;
+}
+
+.result-card:last-child {
+  margin-bottom: 0;
+}
+
+.result-info {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+.result-info h3 {
+  font-size: 16px;
+}
+
+.result-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+
+  gap: 15px;
+}
+
+/* =====================================================
+   PAGE 3
+===================================================== */
+
+.details-content {
+  width: 100%;
+}
+
+.details-card {
+  border: 1px solid #333;
+  border-radius: 16px;
+
+  padding: 25px;
+
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.details-card h2 {
+  font-size: 18px;
+  margin-bottom: 50px;
+}
+
+.details-card h3 {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.breakdown {
+  border: 1px solid #555;
+  border-radius: 14px;
+
+  padding: 25px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+
+  font-weight: 600;
+}
+
+.restaurant-list {
+  margin: 20px 0 40px;
+}
+
+.restaurant-list p {
+  margin-bottom: 8px;
+}
+
+.ar-button {
+  display: block;
+  margin: 0 auto;
+}
+
+/* =====================================================
+   PAGE 4
+===================================================== */
+
+.ar-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hotel-info {
+  border: 1px solid #333;
+  border-radius: 14px;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+/* AR */
+
+.ar-preview {
+  border: 1px solid #333;
+  border-radius: 16px;
+
+  padding: 20px;
+}
+
+.ar-preview h2 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.ar-box {
+  height: 330px;
+
+  border: 1px solid #aaa;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #777;
+}
+
+/* Area tabs */
+
+.area-tabs {
+  display: flex;
+  gap: 10px;
+
+  margin-top: 15px;
+}
+
+.area-tabs button {
+  flex: 1;
+}
+
+/* Book */
+
+.book-button {
+  width: 100%;
+  height: 55px;
+
+  font-size: 16px;
+}
+
+/* =====================================================
+   PAGE 5
+===================================================== */
+
+.itinerary-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.itinerary-card {
+  border: 1px solid #333;
+  border-radius: 16px;
+
+  padding: 20px;
+}
+
+.itinerary-card h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* Days */
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 30px;
+}
+
+.day {
+  padding-right: 20px;
+  border-right: 1px solid #aaa;
+}
+
+.day:last-child {
+  border-right: none;
+}
+
+.day h3 {
+  margin-bottom: 15px;
+}
+
+.day p {
+  margin-bottom: 8px;
+}
+
+/* Payment */
+
+.payment {
+  height: 100px;
+
+  border: 1px solid #333;
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 600;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 700px) {
+  body {
+    padding: 15px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .option-row {
+    flex-direction: column;
+  }
+
+  .results-top {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .trip-summary {
+    width: 100%;
+  }
+
+  .result-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .days {
+    grid-template-columns: 1fr;
+  }
+
+  .day {
+    border-right: none;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 20px;
+  }
+
+  .area-tabs {
+    flex-wrap: wrap;
+  }
+
+  .area-tabs button {
+    min-width: 100px;
+  }
+}
