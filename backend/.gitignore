@@ -38,3 +38,8 @@ Desktop.ini
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea/
+
+# Local AI agent skill documentation
+backend/.agents/
+backend/.claude/
+backend/.windsurf/
