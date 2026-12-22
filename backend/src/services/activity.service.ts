@@ -27,7 +27,7 @@ function serializeActivity(a: Record<string, unknown>) {
 // Public catalogue — no auth needed to browse, optional category filter.
 export async function listActivities(category?: ActivityCategoryValue) {
   const activities = await prisma.activity.findMany({
-    where: category ? { category } : undefined,
+    ...(category ? { where: { category } } : {}),
     orderBy: [{ category: "asc" }, { name: "asc" }],
   });
   return activities.map((a) => ({
