@@ -34,14 +34,24 @@ export function errorHandler(
     return;
   }
 
+  // body-parser throws a SyntaxError with statusCode 400 when the JSON is malformed.
+  if (
+    err instanceof SyntaxError &&
+    "statusCode" in err &&
+    (err as { statusCode?: number }).statusCode === 400
+  ) {
+    res
+      .status(400)
+      .json({ success: false, error: "Malformed JSON in request body" });
+    return;
+  }
+
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === "P2002") {
-      res
-        .status(409)
-        .json({
-          success: false,
-          error: "A record with this unique value already exists",
-        });
+      res.status(409).json({
+        success: false,
+        error: "A record with this unique value already exists",
+      });
       return;
     }
     if (err.code === "P2025") {
