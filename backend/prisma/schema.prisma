@@ -71,10 +71,12 @@ model Trip {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  selectedTransportOutId    String?          @unique
-  selectedTransportOut      TransportOption? @relation("TripSelectedTransportOut", fields: [selectedTransportOutId], references: [id])
-  selectedTransportReturnId String?          @unique
-  selectedTransportReturn   TransportOption? @relation("TripSelectedTransportReturn", fields: [selectedTransportReturnId], references: [id])
+  selectedTransportOutId    String?             @unique
+  selectedTransportOut      TransportOption?    @relation("TripSelectedTransportOut", fields: [selectedTransportOutId], references: [id])
+  selectedTransportReturnId String?             @unique
+  selectedTransportReturn   TransportOption?    @relation("TripSelectedTransportReturn", fields: [selectedTransportReturnId], references: [id])
+  selectedAccommodationId   String?             @unique
+  selectedAccommodation     AccomodationOption? @relation("TripSelectedAccommodation", fields: [selectedAccommodationId], references: [id])
 
   transportOptions    TransportOption[]
   accomodationOptions AccomodationOption[]
@@ -130,7 +132,8 @@ model AccomodationOption {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  trip Trip @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  trip       Trip  @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  selectedBy Trip? @relation("TripSelectedAccommodation")
 
   @@index([tripId])
 }
