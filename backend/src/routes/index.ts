@@ -5,6 +5,7 @@ import tripsRoutes from "./trips.routes.js";
 import transportRoutes from "./transport.routes.js";
 import activitiesRoutes from "./activities.routes.js";
 import tripActivitiesRoutes from "./trip-activities.routes.js";
+import accommodationRoutes from "./accommodation.routes.js";
 
 const router = Router();
 
@@ -18,5 +19,6 @@ router.use("/trips", tripsRoutes);
 router.use("/trips/:id/transport", transportRoutes);
 router.use("/activities", activitiesRoutes);
 router.use("/trips/:id/activities", tripActivitiesRoutes);
+router.use("/trips/:id/accommodation", accommodationRoutes);
 
 export default router;
